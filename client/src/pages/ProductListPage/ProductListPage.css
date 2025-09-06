@@ -1,0 +1,67 @@
+/* client/src/pages/ProductListPage/ProductListPage.css */
+
+.product-list-page {
+  max-width: 1440px;
+  margin: 20px auto; /* Thêm margin trên và dưới để tạo khoảng cách */
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.product-list-page h1 {
+  font-size: 28px;
+  color: #d70018; /* Màu đỏ chủ đạo */
+  margin-bottom: 25px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 15px;
+  text-align: center;
+}
+
+.product-grid-list-page {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* Có thể điều chỉnh kích thước minmax */
+  gap: 20px;
+}
+
+.product-list-page-loading,
+.product-list-page-error {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #666;
+  padding: 50px;
+}
+
+.product-list-page-error {
+  color: #d70018; /* Màu đỏ cho thông báo lỗi */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .product-grid-list-page {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .product-list-page {
+    padding: 15px;
+    margin: 10px auto;
+  }
+  .product-grid-list-page {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+  .product-list-page h1 {
+    font-size: 24px;
+    margin-bottom: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid-list-page {
+    grid-template-columns: repeat(2, 1fr); /* 2 cột trên màn hình nhỏ */
+  }
+  .product-list-page h1 {
+    font-size: 20px;
+  }
+}

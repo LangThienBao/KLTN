@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* Các style chung và phần đầu header giữ nguyên */
+.header {
+  background-color: #d70018; /* Màu nền chính của Header: Đỏ của MobileCity.vn */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: relative;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  padding-bottom: 5px;
+}
+
+.header-container {
+  display: flex;
+  background-color: #d70018;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 80px;
+}
+
+.logo img {
+  height: 50px; /* Điều chỉnh kích thước logo nếu cần */
+}
+
+.logo a {
+  color: #fff;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+  margin-right: 20px;
+}
+
+.location-selector {
+  display: flex;
+  align-items: center;
+  background-color: #c00018; /* Màu nền của bộ chọn địa điểm, tông đỏ đậm hơn */
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #fff;
+  gap: 1px;
+  cursor: pointer;
+}
+
+.location-selector select {
+  background-color: #c00018;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.location-selector select:focus {
+  outline: none;
+}
+
+.main-search-box {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  margin: 0 20px;
+  background-color: #fff;
+  border-radius: 20px; /* Bo tròn thanh search */
+  max-width: 500px;
+  position: relative;
+  overflow: hidden; /* Đảm bảo icon search không tràn ra ngoài */
+}
+
+.main-search-box input {
+  border: none;
+  padding: 10px 15px;
+  padding-right: 40px; /* Khoảng trống cho icon */
+  width: 100%;
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+.main-search-box .search-icon {
+  position: absolute;
+  right: 0px;
+  color: #d70018; /* Màu icon search */
+  cursor: pointer;
+}
+
+.hotline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+  margin-right: 20px; /* Khoảng cách với các nút khác */
+}
+
+.hotline svg {
+  fill: #fff;
+  width: 20px;
+  height: 20px;
+}
+
+.cart-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  margin-right: 15px;
+}
+
+.cart-icon svg {
+  fill: #fff;
+  width: 24px;
+  height: 24px;
+  margin-right: 5px;
+}
+
+.cart-count {
+  background-color: #ffcc00; /* Màu vàng nổi bật cho số lượng giỏ hàng */
+  color: #d70018; /* Chữ đỏ trên nền vàng */
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  min-width: 20px;
+  text-align: center;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-button {
+  background-color: #c00018; /* Màu nền nút đăng nhập/đăng ký */
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.auth-button:hover {
+  background-color: #a70014; /* Hiệu ứng hover nút đăng nhập/đăng ký */
+}
+
+.info-links {
+  display: flex;
+  gap: 20px;
+  margin-left: 20px;
+}
+
+.info-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.info-links a:hover {
+  color: #ffcc00; /* Hiệu ứng hover cho các liên kết tin tức, sự kiện, ... */
+}
+
+.second-nav {
+  background-color: #d70018; /* Màu nền thanh điều hướng thứ hai */
+  padding: 10px 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.second-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.second-nav ul li {
+  position: relative; /* Quan trọng cho dropdown */
+}
+
+/* Đã loại bỏ hiệu ứng hover cho các mục menu này */
+.second-nav ul li a,
+.second-nav ul li span {
+  text-decoration: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0; /* Thêm padding cho vùng hover */
+}
+
+.second-nav ul li svg {
+  fill: #fff;
+  width: 24px;
+  height: 24px;
+}
+
+/* Dropdown menu styles for simplified mega menu */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%; /* Đặt dưới item cha */
+  left: 50%; /* Căn giữa theo chiều ngang của item cha */
+  transform: translateX(-50%);
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 15px;
+  border-radius: 8px;
+  min-width: 200px; /* Kích thước tối thiểu */
+  z-index: 1001; /* Đảm bảo hiển thị trên các phần khác */
+}
+
+.second-nav ul li:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu ul {
+  display: block; /* Đảm bảo list item trong dropdown hiển thị theo cột */
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dropdown-menu ul li {
+  margin-bottom: 8px;
+}
+
+.dropdown-menu ul li a {
+  color: #333;
+  font-size: 14px;
+  text-decoration: none;
+  display: block; /* Đảm bảo mỗi link là một block để dễ click */
+  padding: 5px 0;
+  align-items: flex-start; /* Căn lề trái cho link trong dropdown */
+}
+
+.dropdown-menu ul li a:hover {
+  color: #d70018; /* Màu hover cho link trong dropdown */
+}
+
+/* Xóa các style không dùng */
+.nav {
+  display: none;
+}
+.user-actions {
+  display: none;
+}
+.hamburger {
+  display: none;
+}
+.el2-ticker-area {
+  display: none;
+}
+.nav .dropdown-menu { /* Override previous dropdown style */
+  display: none;
+}
+
+/* Các style icon-button và account-link hiện có (có thể không dùng) */
+.icon-button {
+  display: none;
+}
+
+.account-link {
+  display: none;
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+  .header-container {
+    padding: 10px 15px;
+    height: 70px;
+  }
+  .main-search-box {
+    max-width: 400px;
+  }
+  .second-nav ul {
+    gap: 25px;
+  }
+  .info-links, .hotline {
+    display: none; /* Ẩn bớt trên tablet để tiết kiệm không gian */
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    flex-wrap: wrap;
+    height: auto;
+    justify-content: center;
+    gap: 10px;
+  }
+  .logo {
+    width: 100%;
+    text-align: center;
+  }
+  .location-selector {
+    width: 100%;
+    justify-content: center;
+  }
+  .main-search-box {
+    width: 90%;
+    margin: 10px 0;
+  }
+  .auth-buttons {
+    width: 100%;
+    justify-content: center;
+  }
+  .info-links, .hotline, .cart-icon { /* Ẩn thêm giỏ hàng trên mobile để dồn vào menu hamburger nếu có */
+    display: none;
+  }
+  .second-nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+  .dropdown-menu { /* Đảm bảo dropdown vẫn hoạt động trên mobile nếu menu chính không ẩn */
+    position: static;
+    transform: none;
+    box-shadow: none;
+    padding: 0;
+    min-width: auto;
+    background-color: transparent;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-container {
+    padding: 5px 10px;
+  }
+  .logo a {
+    font-size: 20px;
+  }
+  .location-selector {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .main-search-box input {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .auth-button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .info-links a {
+    font-size: 12px;
+  }
+  .second-nav ul {
+    gap: 10px;
+  }
+  .second-nav ul li a {
+    font-size: 12px;
+  }
+  .second-nav ul li svg {
+    width: 20px;
+    height: 20px;
+  }
+}
